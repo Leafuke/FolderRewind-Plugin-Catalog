@@ -4,18 +4,18 @@
     {
       "schemaVersion": 1,
       "pluginId": "com.folderrewind.minerewind",
-      "version": "1.10.0",
+      "version": "1.11.3",
       "channel": "stable",
       "pluginApi": {
         "major": 3,
-        "minor": 17
+        "minor": 25
       },
       "architectures": [
         "any"
       ],
       "artifact": {
-        "sha256": "57795c25ea71a460f686419983d91a2f5f45eb7a48e31eab40261a8198d6df0d",
-        "url": "https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases/download/1.10.0/MineRewind-1.10.0.frplugin"
+        "sha256": "59d8a87482a7df743fbd03670a50e6d24f9be0300cad38a22e055a103ec99625",
+        "url": "https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases/download/v1.11.3/MineRewind-1.11.3.frplugin"
       },
       "provenance": "officialCatalog",
       "trustClassification": "official",
@@ -40,6 +40,40 @@
       ],
       "restoreStrategies": [
         "minecraft-world-materializer"
+      ],
+      "futureSignature": null
+    },
+    {
+      "schemaVersion": 1,
+      "pluginId": "com.folderrewind.textrewind",
+      "version": "0.2.0",
+      "channel": "stable",
+      "pluginApi": {
+        "major": 3,
+        "minor": 27
+      },
+      "architectures": [
+        "any"
+      ],
+      "artifact": {
+        "sha256": "d9271add2dcdeffd0be629977fba1cf172236f85dfd1c29d15ff8878f23dcc5e",
+        "url": "https://github.com/Leafuke/FolderRewind-Plugin-Text/releases/download/v0.2.0/TextRewind-0.2.0.frplugin"
+      },
+      "provenance": "officialCatalog",
+      "trustClassification": "official",
+      "requestedHostServices": [
+        "artifactRead",
+        "artifactTransformStaging",
+        "restoreMaterializationWorkspace"
+      ],
+      "artifactFormats": [
+        "content-bundle"
+      ],
+      "artifactTransformers": [
+        "content-bundle"
+      ],
+      "restoreStrategies": [
+        "content-materializer"
       ],
       "futureSignature": null
     }
