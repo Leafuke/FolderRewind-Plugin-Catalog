@@ -41,7 +41,18 @@
       "restoreStrategies": [
         "minecraft-world-materializer"
       ],
-      "futureSignature": null
+      "futureSignature": null,
+      "displayName": "MineRewind",
+      "author": "Leafuke",
+      "description": "Enhanced Minecraft saves backup with discovery, reconciliation, region scope, consistency, metadata, hot restore, and commands.",
+      "localizedDescription": {
+        "en-US": "Enhanced Minecraft saves backup with discovery, consistency coordination, hot restore coordination, and commands.",
+        "zh-CN": "Minecraft \u5B58\u6863\u5907\u4EFD\u589E\u5F3A\u63D2\u4EF6\uFF1A\u63D0\u4F9B\u53D1\u73B0\u3001\u4E00\u81F4\u6027\u534F\u8C03\u3001\u70ED\u8FD8\u539F\u534F\u8C03\u548C\u547D\u4EE4\u80FD\u529B\u3002"
+      },
+      "icon": {
+        "path": "icons/com.folderrewind.minerewind.png",
+        "sha256": "151e7cbd9715726ecb3757eee0d0896108e06f2195cad86660f1e7659edd2cf9"
+      }
     },
     {
       "schemaVersion": 1,
@@ -75,7 +86,18 @@
       "restoreStrategies": [
         "content-materializer"
       ],
-      "futureSignature": null
+      "futureSignature": null,
+      "displayName": "TextRewind",
+      "author": "FolderRewind",
+      "description": "Text and configuration history",
+      "localizedDescription": {
+        "zh-CN": "\u6587\u672C\u4E0E\u914D\u7F6E\u6587\u4EF6\u5386\u53F2",
+        "en-US": "Text and configuration history"
+      },
+      "icon": {
+        "path": "icons/com.folderrewind.textrewind.png",
+        "sha256": "f2124a9d0297956c6e29a27231f41fdafc0ac8a131777abc229e9f8176e6a548"
+      }
     }
   ],
   "presets": [

@@ -7,6 +7,17 @@
   "required": ["schemaVersion", "pluginId", "version", "channel", "pluginApi", "architectures", "artifact", "provenance", "trustClassification", "requestedHostServices", "artifactFormats", "artifactTransformers", "restoreStrategies"],
   "properties": {
     "schemaVersion": { "const": 1 },
+    "displayName": { "type": "string" },
+    "author": { "type": "string" },
+    "description": { "type": "string" },
+    "localizedDescription": { "type": "object", "additionalProperties": { "type": "string" } },
+    "icon": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^icons/[a-z0-9.-]+[.]png$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
     "pluginId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$" },
     "version": { "type": "string" },
     "channel": { "enum": ["stable", "prerelease", "candidate"] },

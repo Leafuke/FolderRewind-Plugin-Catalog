@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -17,6 +18,7 @@ foreach (var path in Directory.EnumerateFiles(options.SourceDirectory, "*.json")
         ? local
         : await DownloadAsync(RequiredString(node["artifact"]!.AsObject(), "url"), options.DownloadDirectory);
     await ValidatePackageAsync(node, packagePath);
+    await AddIconAsync(node, pluginId, options.OutputDirectory);
     entries.Add(node);
 }
 if (entries.Select(value => RequiredString(value, "pluginId")).Distinct(StringComparer.Ordinal).Count() != entries.Count)
@@ -29,6 +31,27 @@ var production = new JsonObject
 };
 await File.WriteAllTextAsync(options.OutputPath, production.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + Environment.NewLine);
 Console.WriteLine($"Validated {entries.Count} package(s); wrote {options.OutputPath}");
+
+static async Task AddIconAsync(JsonObject entry, string id, string output)
+{
+    // Only checked-in catalog artwork is published. A package cannot supply a remote URI.
+    entry.Remove("icon");
+    var relative = $"icons/{id}.png";
+    var file = new FileInfo(Path.Combine(output, relative));
+    if (!file.Exists) return;
+    if (file.Length is < 33 or > 512 * 1024) throw new InvalidDataException($"Invalid icon size for {id}.");
+    var bytes = await File.ReadAllBytesAsync(file.FullName);
+    int width = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16));
+    int height = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20));
+    if (!bytes.AsSpan(0, 16).SequenceEqual(Convert.FromHexString("89504E470D0A1A0A0000000D49484452"))
+        || width is < 1 or > 512 || height != width)
+        throw new InvalidDataException($"Expected a square PNG up to 512 px for {id}.");
+    entry["icon"] = new JsonObject
+    {
+        ["path"] = relative,
+        ["sha256"] = Convert.ToHexStringLower(SHA256.HashData(bytes))
+    };
+}
 
 static void ValidateEntry(JsonObject entry, string path)
 {
@@ -110,6 +133,13 @@ static async Task ValidatePackageAsync(JsonObject catalog, string packagePath)
     SummaryCount(catalog, root, "artifactFormats");
     SummaryCount(catalog, root, "artifactTransformers");
     SummaryCount(catalog, root, "restoreStrategies");
+    foreach (var field in new[] { "name", "author", "description", "localizedDescription" })
+    {
+        var key = field == "name" ? "displayName" : field;
+        if (!catalog.ContainsKey(key) && root.TryGetProperty(field, out var value)
+            && value.ValueKind is JsonValueKind.String or JsonValueKind.Object)
+            catalog[key] = JsonNode.Parse(value.GetRawText());
+    }
 }
 
 static void SummaryCount(JsonObject catalog, JsonElement manifest, string name)
