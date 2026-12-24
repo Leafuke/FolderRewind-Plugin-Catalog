@@ -51,7 +51,7 @@
       },
       "icon": {
         "path": "icons/com.folderrewind.minerewind.png",
-        "sha256": "151e7cbd9715726ecb3757eee0d0896108e06f2195cad86660f1e7659edd2cf9"
+        "sha256": "df8c323e50319cde7d6e009181fd73e3c9c00ba07df7703c9c84bf419e6b6bb4"
       }
     },
     {
@@ -96,7 +96,7 @@
       },
       "icon": {
         "path": "icons/com.folderrewind.textrewind.png",
-        "sha256": "f2124a9d0297956c6e29a27231f41fdafc0ac8a131777abc229e9f8176e6a548"
+        "sha256": "908dcf32a9a06033b238b7cfabe381e25770385ee22872645a377d029b2ff296"
       }
     }
   ],
