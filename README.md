@@ -6,6 +6,8 @@ Entries in `source/` can override the manifest's displayName (name), author, des
 
 The catalog records provenance and curation status but is not a process sandbox or publisher-signature system. A release URL must identify one immutable `.frplugin` and include its exact SHA-256.
 
+After publishing the plugins, run **Validate and publish catalog** on `main` with `refresh_official` enabled. This checks the latest stable MineRewind and TextRewind packages and their checksum files, updates their versions and minimum API levels, then validates and deploys the catalog. Ordinary pushes keep the release URLs recorded in `source/`.
+
 Local candidate verification:
 
 ```powershell

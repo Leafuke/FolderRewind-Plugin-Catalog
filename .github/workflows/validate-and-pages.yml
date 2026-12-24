@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_official:
+        description: Update MineRewind and TextRewind from their latest stable releases before deployment
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,10 +17,40 @@ permissions:
   id-token: write
 
 jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' && inputs.refresh_official && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
+        with: { dotnet-version: "10.0.x" }
+      - run: python3 tools/refresh_official.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: dotnet run --project tools/Catalog.Build -- --source source --output public/catalog.v1.json
+      - id: commit
+        run: |
+          git add source/com.folderrewind.{minerewind,textrewind}.json public/catalog.v1.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore(catalog): 同步两个官方插件的稳定发布版本'
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   validate:
+    needs: refresh
+    if: ${{ !cancelled() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.refresh.outputs.revision || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "10.0.x" }
       - run: dotnet run --project tools/Catalog.Build -- --source source --output public/catalog.v1.json
@@ -23,7 +58,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         with: { path: public }
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.validate.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: validate
     environment:
       name: github-pages
