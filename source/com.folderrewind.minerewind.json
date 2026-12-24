@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "com.folderrewind.minerewind",
-  "version": "1.11.3",
+  "version": "1.11.5",
   "channel": "stable",
   "pluginApi": {
     "major": 3,
@@ -11,8 +11,8 @@
     "any"
   ],
   "artifact": {
-    "sha256": "59d8a87482a7df743fbd03670a50e6d24f9be0300cad38a22e055a103ec99625",
-    "url": "https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases/download/v1.11.3/MineRewind-1.11.3.frplugin"
+    "sha256": "349e563dde71704a7082c342a5108605cc494346e5fa6be7db2f0ee32635805b",
+    "url": "https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases/download/v1.11.5/MineRewind-1.11.5.frplugin"
   },
   "provenance": "officialCatalog",
   "trustClassification": "official",
